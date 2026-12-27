@@ -25,7 +25,7 @@ scene.add(new THREE.HemisphereLight(0xe6f0ff,0x665b4e,2.1));const key=new THREE.
 const M={wall:new THREE.MeshStandardMaterial({color:0xd8d7d1,roughness:.9}),floor:new THREE.MeshStandardMaterial({color:0x777b7c,roughness:.72}),stone:new THREE.MeshStandardMaterial({color:0xaaa9a1,roughness:.38}),wood:new THREE.MeshStandardMaterial({color:0x795a40,roughness:.72}),dark:new THREE.MeshStandardMaterial({color:0x26323a,roughness:.88}),seat:new THREE.MeshStandardMaterial({color:0x536d80,roughness:.82}),gold:new THREE.MeshStandardMaterial({color:0xb49a68,metalness:.25,roughness:.48}),glass:new THREE.MeshStandardMaterial({color:0x9abac4,metalness:.2,roughness:.22}),stage:new THREE.MeshStandardMaterial({color:0x49372c,roughness:.9}),white:new THREE.MeshStandardMaterial({color:0xe9e6de,roughness:.6})};
 const solids=[],zones=[];
 function cube(x,y,z,w,h,d,mat,collide=false){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y+h/2,z);o.castShadow=mat!==M.seat;o.receiveShadow=true;scene.add(o);if(collide)solids.push({x,z,w,d});return o}
-function slab(x,z,w,d,mat=M.floor){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.08,d),mat);o.position.set(x,-.07,z);o.receiveShadow=true;scene.add(o)}
+function slab(x,z,w,d,mat=M.floor){const o=new THREE.Mesh(new THREE.BoxGeometry(w,.08,d),mat);o.position.set(x,-.07,z);o.receiveShadow=false;scene.add(o)}
 function addWall(x,z,w,d,h=5.7,mat=M.wall){cube(x,-.08,z,w,h+.08,d,mat,true)}
 // One continuous structural floor: no disconnected room tiles or accidental holes.
 slab(0,0,160,94,new THREE.MeshStandardMaterial({color:0x777a79,roughness:.78}));
