@@ -44,7 +44,7 @@ for(let x=-12;x<=12;x+=8)cube(x,.35,39,4,.7,1.5,M.seat);
 label('INFORMATION',-6,2.2,31,5);label('TICKETS',6,2.2,31,4);
 // Main hall, stage at north end; audience looks toward negative Z.
 room('大ホール',-28,-4,54,48,'both',28);slab(-28,-4,53.5,47.5,new THREE.MeshStandardMaterial({color:0x3b4249,roughness:.9}));
-cube(-28,.35,-24,48,.7,7,M.wood);cube(-40,4.8,-28,24,9,.35,M.dark);cube(-16,4.8,-28,24,9,.35,M.dark);
+cube(-28,.35,-24,48,.7,7,M.wood);cube(-41.5,4.8,-28,24,9,.35,M.dark);cube(-14.5,4.8,-28,24,9,.35,M.dark);
 for(let x=-51;x<=-5;x+=5){cube(x,2.4,-19,.18,4.8,.35,M.gold)}
 for(let row=0;row<13;row++){const z=13-row*2.35,y=row*.105;for(let col=0;col<17;col++){const x=-51+col*2.85;cube(x,y+.42,z,1.65,.82,.9,M.seat);cube(x,y+1.0,z+.36,1.65,.82,.18,M.seat)}}
 label('大ホール',-28,3.4,18,8);
