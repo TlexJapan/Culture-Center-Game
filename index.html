@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>文化センター探索</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#fff}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}#top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#brand,.panel{background:#101923cc;border:1px solid #ffffff20;backdrop-filter:blur(10px);border-radius:12px;padding:10px 13px;box-shadow:0 6px 24px #0005}#brand strong{display:block;font-size:14px;letter-spacing:.08em}#brand span{font-size:11px;color:#b7c8d6}#location{font-size:13px;font-weight:700}#help{font-size:11px;color:#c6d2dc;text-align:right;line-height:1.7}#cross{position:absolute;left:50%;top:50%;width:8px;height:8px;border:1px solid #ffffff99;border-radius:50%;transform:translate(-50%,-50%)}#notice{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);padding:9px 15px;border-radius:20px;background:#0c1722dd;border:1px solid #ffffff22;font-size:13px;opacity:0;transition:opacity .2s;white-space:nowrap}#controls{position:absolute;inset:auto 0 0;display:none;justify-content:space-between;align-items:end;padding:18px;pointer-events:auto}#stick{width:122px;height:122px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff45;position:relative;touch-action:none}#nub{width:48px;height:48px;border-radius:50%;background:#dce8f2aa;position:absolute;left:36px;top:36px;box-shadow:0 2px 10px #0008}#lookhint{align-self:end;color:#fff9;font-size:11px;margin:0 6px 12px}#mapbtn{pointer-events:auto;position:absolute;right:14px;bottom:18px;border:1px solid #ffffff44;background:#142332dd;color:white;border-radius:10px;padding:10px 13px;font-size:12px}#map{display:none;position:absolute;inset:8%;background:#e9e5da;color:#17232c;border-radius:16px;padding:18px;pointer-events:auto;box-shadow:0 15px 60px #000a;overflow:auto}#map h2{margin:0 0 8px;font-size:18px}#map p{font-size:12px;margin:0 0 12px;color:#52606a}#map svg{width:100%;height:auto;max-height:65vh}#closemap{float:right;background:#17232c;color:white;border:0;border-radius:8px;padding:7px 11px}#start{position:fixed;inset:0;background:linear-gradient(135deg,#101923ee,#172d3aee);display:grid;place-items:center;z-index:5;padding:24px}#startcard{width:min(520px,100%);padding:28px;border:1px solid #ffffff25;border-radius:20px;background:#152330ee;box-shadow:0 20px 70px #0009}#start h1{font-size:clamp(24px,6vw,38px);margin:0 0 8px}#start p{color:#c5d2dc;line-height:1.8;font-size:14px}#start button{border:0;background:#d7e4ed;color:#10202b;font-weight:800;padding:14px 22px;border-radius:11px;font-size:15px;margin-top:10px}#start small{display:block;color:#9fb1bf;margin-top:12px;line-height:1.6}@media(pointer:coarse){#controls{display:flex}#help{display:none}#mapbtn{bottom:158px}} 
+</style>
+</head>
+<body>
+<div id="start"><div id="startcard"><h1>文化センター探索</h1><p>大ホールから舞台袖、楽屋、リハーサル室、搬入口まで。ホール中心の大型文化施設を自由に歩いて探索しよう。</p><p><b>PC：</b>WASDで移動・マウスで視点操作<br><b>スマホ：</b>左スティックで移動・画面右側をスワイプして視点操作</p><button id="begin">館内に入る</button><small>探索用の3D試作ゲームです。建物内を歩いて各部屋を見て回れます。</small></div></div>
+<div id="hud"><div id="top"><div id="brand"><strong>CULTURE CENTER</strong><span>施設探索シミュレーター</span></div><div class="panel"><div id="location">エントランスロビー</div><div id="help">W A S D：移動　／　マウス：視点<br>画面右下：館内マップ</div></div></div><div id="cross"></div><div id="notice"></div><button id="mapbtn">館内マップ</button><div id="controls"><div id="stick"><div id="nub"></div></div><div id="lookhint">右側をスワイプして視点操作</div></div><div id="map"><button id="closemap">閉じる</button><h2>館内案内図</h2><p>中央ロビーを起点に、各ホールと舞台裏を配置しています。</p><svg viewBox="0 0 640 480" role="img" aria-label="館内平面図"><rect x="10" y="10" width="620" height="460" rx="8" fill="#d7d1c4" stroke="#4b5960" stroke-width="4"/><rect x="190" y="350" width="260" height="95" fill="#b8c9c7" stroke="#344b51" stroke-width="3"/><text x="320" y="400" text-anchor="middle" font-size="18" fill="#17232c">エントランスロビー</text><rect x="25" y="35" width="250" height="210" fill="#9daebd" stroke="#344b51" stroke-width="4"/><text x="150" y="125" text-anchor="middle" font-size="22" fill="#17232c">大ホール</text><text x="150" y="150" text-anchor="middle" font-size="13" fill="#17232c">約1,200席</text><rect x="25" y="35" width="250" height="38" fill="#795f50"/><text x="150" y="60" text-anchor="middle" font-size="13" fill="white">ステージ</text><rect x="300" y="35" width="310" height="165" fill="#b6c1ce" stroke="#344b51" stroke-width="4"/><text x="455" y="120" text-anchor="middle" font-size="21" fill="#17232c">中ホール 約400席</text><rect x="300" y="35" width="310" height="30" fill="#795f50"/><rect x="25" y="265" width="150" height="70" fill="#c8b5a0" stroke="#344b51" stroke-width="3"/><text x="100" y="305" text-anchor="middle" font-size="15" fill="#17232c">大リハーサル室</text><rect x="190" y="265" width="130" height="70" fill="#c8b5a0" stroke="#344b51" stroke-width="3"/><text x="255" y="305" text-anchor="middle" font-size="14" fill="#17232c">小リハ室</text><rect x="335" y="220" width="275" height="105" fill="#c5b4a5" stroke="#344b51" stroke-width="3"/><text x="472" y="278" text-anchor="middle" font-size="18" fill="#17232c">楽屋・バックヤード</text><rect x="25" y="365" width="140" height="80" fill="#aab9a7" stroke="#344b51" stroke-width="3"/><text x="95" y="410" text-anchor="middle" font-size="14" fill="#17232c">搬入口・倉庫</text><rect x="475" y="350" width="135" height="95" fill="#aab9a7" stroke="#344b51" stroke-width="3"/><text x="542" y="400" text-anchor="middle" font-size="14" fill="#17232c">多目的ホール</text></svg></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9aaab4);scene.fog=new THREE.Fog(0x9aaab4,65,150);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,220);camera.position.set(0,1.7,30);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdceaff,0x5b5146,2.0));const sun=new THREE.DirectionalLight(0xffe7c6,2.4);sun.position.set(-35,55,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=75;sun.shadow.camera.bottom=-75;scene.add(sun);
+const mats={wall:new THREE.MeshStandardMaterial({color:0xd5d4ce,roughness:.88}),floor:new THREE.MeshStandardMaterial({color:0x777b7d,roughness:.8}),wood:new THREE.MeshStandardMaterial({color:0x795b43,roughness:.7}),dark:new THREE.MeshStandardMaterial({color:0x202a32,roughness:.85}),seat:new THREE.MeshStandardMaterial({color:0x526c80,roughness:.8}),gold:new THREE.MeshStandardMaterial({color:0xb59a64,metalness:.35,roughness:.45}),glass:new THREE.MeshStandardMaterial({color:0x8daeb9,metalness:.25,roughness:.2}),stage:new THREE.MeshStandardMaterial({color:0x503c30,roughness:.85}),white:new THREE.MeshStandardMaterial({color:0xe7e4dc,roughness:.6})};
+const colliders=[];const rooms=[];
+function box(name,x,y,z,w,h,d,mat,solid=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(solid&&h>1)colliders.push({x,z,w,d});return m}
+function floor(x,z,w,d,mat=mats.floor){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.25,d),mat);m.position.set(x,-.13,z);m.receiveShadow=true;scene.add(m)}
+function wall(x,z,w,d,h=4,mat=mats.wall){box('wall',x,h/2,z,w,h,d,mat,true)}
+function room(name,x,z,w,d,opts={}){floor(x,z,w,d,opts.floor||mats.floor);const t=opts.t||.35,h=opts.h||4;wall(x-w/2,z,t,d,h,opts.wall);wall(x+w/2,z,t,d,h,opts.wall);wall(x,z-d/2,w,t,h,opts.wall);wall(x,z+d/2,w,t,h,opts.wall);rooms.push({name,x,z,w,d});}
+function partitionX(x,z,w,d,doorAt,doorW=2.2,h=4){const left=(w-doorW)/2;wall(x-(doorAt+doorW/2),z,left,d,h);wall(x+(w-doorAt-doorW/2),z,left,d,h)}
+// Building shell and public foyer
+floor(0,0,112,88,new THREE.MeshStandardMaterial({color:0x777b7b,roughness:.8}));
+wall(-56,0,.6,88,6);wall(56,0,.6,88,6);wall(0,-44,112,.6,6);wall(0,44,112,.6,6);
+floor(0,29,34,28,new THREE.MeshStandardMaterial({color:0x9a9b96,roughness:.45}));wall(-17,29,.35,28,5);wall(17,29,.35,28,5);wall(0,43,34,.35,5);
+for(let x=-12;x<=12;x+=8){box('column',x,0,17,.65,5,.65,mats.white)}
+// Entrance glazing
+for(let x=-13;x<=13;x+=4){box('glass panel',x,2.3,43,.12,4.3,1,mats.glass,false)}
+// Main hall: stage at back, audience facing north (-z)
+room('大ホール',-25,-12,54,48,{floor:new THREE.MeshStandardMaterial({color:0x343d46})});
+floor(-25,-34,48,8,mats.stage);box('stage apron',-25,.55,-30,48,1.1,7,mats.wood,false);box('stage backdrop',-25,5,-38,48,10,.5,mats.dark,false);
+for(let x=-48;x<=-2;x+=3){box('wing masking',x,3,-25,.22,6,.35,mats.dark,false)}
+// seats in 15 gently tiered rows, face stage
+for(let row=0;row<15;row++){const z=8-row*2.35,y=row*.11;for(let col=0;col<18;col++){const x=-48+col*2.65;box('seat',x,y+.45,z,1.55,.85,.95,mats.seat,false);box('seat back',x,y+1.0,z+.38,1.55,.85,.18,mats.seat,false)}}
+// side aisles and acoustic wall panels
+for(let x of [-51,-.5])for(let z=-7;z>-27;z-=4)box('acoustic panel',x,2.2,z,.18,3.5,1.8,mats.gold,false);
+// stage wing access to backstage via corridor at z=-35
+room('大ホール舞台裏',-25,-40,54,7,{floor:mats.dark,wall:mats.dark,h:4});
+room('中ホール',29,-12,48,38,{floor:new THREE.MeshStandardMaterial({color:0x41464c})});
+floor(29,-31,42,7,mats.stage);box('medium stage',29,.45,-30,42,.9,6,mats.wood,false);
+for(let row=0;row<10;row++)for(let col=0;col<14;col++){const x=9+col*3,z=5-row*2.65;box('seat',x,.5,z,1.8,.9,1,mats.seat,false);box('seatback',x,1,z+.42,1.8,.9,.18,mats.seat,false)}
+room('中ホール舞台裏',29,-36,48,7,{floor:mats.dark,wall:mats.dark});
+// backstage corridor connecting halls and dressing rooms
+room('出演者専用バックヤード通路',0,-40,15,7,{floor:mats.dark,wall:mats.dark});
+function smallRoom(name,x,z,w,d,doorSide='south',mat=mats.wall){floor(x,z,w,d,new THREE.MeshStandardMaterial({color:0x77736d}));const t=.28;wall(x-w/2,z,t,d,3.5,mat);wall(x+w/2,z,t,d,3.5,mat);wall(x,z-d/2,w,t,3.5,mat);wall(x,z+d/2,w,t,3.5,mat);rooms.push({name,x,z,w,d});box('room sign',x,2.7,z-d/2-.08,Math.min(w-1,4),.45,.08,mats.dark,false);}
+// Dressing suite behind large hall
+for(let i=0;i<4;i++){const x=-47+i*11;smallRoom('大ホール楽屋 '+(i+1),x,-43,9,7);box('mirror',x,1.6,-45.9,2.6,1.8,.08,mats.glass,false);box('makeup counter',x,.85,-45.2,3,.3,.65,mats.wood,false)}
+// Medium hall dressing rooms
+for(let i=0;i<3;i++){const x=14+i*12;smallRoom('中ホール楽屋 '+(i+1),x,-43,10,7)}
+// Rehearsal rooms and stores, north-east service wing
+room('大リハーサル室',-39,27,30,25);room('小リハーサル室',-8,27,25,25);room('合奏練習室',18,27,24,25);room('多目的ホール',43,27,22,25);
+for(const [x,z,w,d] of [[-50,3,12,12],[-35,3,14,12],[-18,3,14,12],[4,3,15,12],[25,3,13,12],[43,3,15,12]]){
+room('サービス諸室',x,z,w,d,{floor:new THREE.MeshStandardMaterial({color:0x77736d})});
+}
+// Named rooms and equipment props
+smallRoom('楽器庫',-50,3,11,11);smallRoom('大道具倉庫',-35,3,13,11);smallRoom('小道具倉庫',-18,3,13,11);smallRoom('音響調整室',4,3,14,11);smallRoom('照明調整室',25,3,12,11);smallRoom('更衣・シャワー室',43,3,14,11);
+for(let i=0;i<6;i++){box('storage rack',-39+i*2,1.2,0,1.4,2.4,1.2,mats.wood,false)}
+// loading dock, truck bay, scenery route to wings
+room('搬入ヤード',-42,-25,25,12,{floor:new THREE.MeshStandardMaterial({color:0x555b5e})});
+box('loading shutter',-42,2,-31,12,4,.25,mats.dark,false);box('loading dock',-42,.35,-19,16,.7,3,mats.wood,false);
+room('搬入口ホール',-42,-34,18,7,{floor:mats.dark,wall:mats.dark});
+box('loading sign',-42,3,-37,7,.5,.12,mats.gold,false);
+// foyer desks, reception, ticket counter, lounge
+box('reception desk',-8,.65,31,8,1.3,1.5,mats.wood,false);box('ticket desk',8,.65,31,7,1.3,1.5,mats.wood,false);
+for(let x=-12;x<=12;x+=6){box('lobby sofa',x,.45,21,4,.9,1.5,mats.seat,false)}
+// Decorative ceiling beams and warm fixtures
+for(let z=-36;z<=40;z+=8)for(let x=-50;x<=50;x+=10){box('ceiling beam',x,5.7,z,.16,.18,5.5,mats.gold,false)}
+for(let x=-12;x<=12;x+=6){const light=new THREE.PointLight(0xffe4b4,35,18);light.position.set(x,4,27);scene.add(light);box('ceiling light',x,5.6,27,1.6,.12,.45,mats.white,false)}
+// Doors / signs as visual cues
+function sign(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#172631';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f3e8cf';ctx.font='bold 44px sans-serif';ctx.textAlign='center';ctx.fillText(text,256,82);const tex=new THREE.CanvasTexture(c);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.1),new THREE.MeshBasicMaterial({map:tex}));mesh.position.set(x,3,z);scene.add(mesh)}
+sign('大ホール',-25,12);sign('中ホール',29,10);sign('出演者専用',-2,-35);sign('搬入口',-42,-29);
+let yaw=0,pitch=0,keys={},started=false;const velocity=new THREE.Vector3();const direction=new THREE.Vector3();const clock=new THREE.Clock();const notice=document.getElementById('notice');let noticeTimer;
+function say(t){notice.textContent=t;notice.style.opacity=1;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.style.opacity=0,2300)}
+function currentRoom(){let best=null,dist=1e9;for(const r of rooms){const dx=Math.abs(camera.position.x-r.x),dz=Math.abs(camera.position.z-r.z);if(dx<r.w/2&&dz<r.d/2)return r.name;const d=Math.hypot(dx,dz);if(d<dist){dist=d;best=r.name}}return camera.position.z>15?'エントランスロビー':best||'館内通路'}
+function blocked(x,z){for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.45&&Math.abs(z-c.z)<c.d/2+.45)return true}return false}
+function move(dx,dz){const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!blocked(nx,camera.position.z))camera.position.x=nx;if(!blocked(camera.position.x,nz))camera.position.z=nz;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-53,53);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-41,41)}
+document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key==='m'||e.key==='M')toggleMap()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=THREE.MathUtils.clamp(pitch,-1.25,1.25)}});
+const stick=document.getElementById('stick'),nub=document.getElementById('nub');let stickOn=false,stickVec={x:0,y:0},lastTouch=null;
+function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let x=e.clientX-cx,y=e.clientY-cy;const len=Math.hypot(x,y),max=39;if(len>max){x=x/len*max;y=y/len*max}stickVec={x:x/max,y:y/max};nub.style.transform='translate('+x+'px,'+y+'px)'}
+stick.addEventListener('pointerdown',e=>{stickOn=true;stick.setPointerCapture(e.pointerId);stickMove(e)});stick.addEventListener('pointermove',e=>{if(stickOn)stickMove(e)});function endStick(){stickOn=false;stickVec={x:0,y:0};nub.style.transform='translate(0,0)'}stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.clientX>innerWidth*.38)lastTouch={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointermove',e=>{if(lastTouch&&e.pointerType==='touch'){const dx=e.clientX-lastTouch.x,dy=e.clientY-lastTouch.y;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.003,-1.25,1.25);lastTouch={x:e.clientX,y:e.clientY}}});renderer.domElement.addEventListener('pointerup',()=>lastTouch=null);
+function toggleMap(){const m=document.getElementById('map');m.style.display=m.style.display==='block'?'none':'block'}
+document.getElementById('mapbtn').onclick=toggleMap;document.getElementById('closemap').onclick=toggleMap;
+document.getElementById('begin').onclick=()=>{document.getElementById('start').style.display='none';started=true;say('館内へようこそ。自由に探索できます。');if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started){const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-stickVec.y;const side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+stickVec.x;direction.set(side,0,-f);if(direction.lengthSq()>0){direction.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);move(direction.x*dt*8,direction.z*dt*8)}camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;document.getElementById('location').textContent=currentRoom()}renderer.render(scene,camera)}
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
