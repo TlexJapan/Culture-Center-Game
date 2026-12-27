@@ -54,7 +54,7 @@ cube(29,.35,-22,44,.7,6,M.wood,true);cube(18,4.5,-25.8,20,8,.35,M.dark);cube(40,
 for(let row=0;row<9;row++)for(let col=0;col<13;col++){const x=9+col*3.3,z=12-row*3,y=row*.12;cube(x,y+.42,z,1.9,.82,.95,M.seat);cube(x,y+1,z+.38,1.9,.82,.18,M.seat)}
 label('中ホール',29,3.3,17,8);
 // Continuous backstage circulation behind both stages
-slab(0,-34,111.5,7.5,M.dark);addWall(-56,-34,.32,8,4.5,M.dark);addWall(56,-34,.32,8,4.5,M.dark);
+slab(0,-34,111.5,7.5,M.dark);addWall(56,-34,.32,8,4.5,M.dark);slab(-62.5,-36,13,4,M.dark);addWall(-62.5,-38,13,.32,4.5,M.dark);addWall(-62.5,-34,13,.32,4.5,M.dark);
 room('大ホール舞台袖',-49,-25,9,12,'east',0,M.dark);slab(-49,-25,8.5,11.5,M.dark);
 room('中ホール舞台袖',50,-25,9,12,'west',0,M.dark);slab(50,-25,8.5,11.5,M.dark);
 // Backstage rooms open onto the service corridor
@@ -87,7 +87,7 @@ function say(s){toast.textContent=s;toast.style.opacity=1;clearTimeout(toastTime
 function isBlocked(x,z){for(const a of solids)if(Math.abs(x-a.x)<a.w/2+.38&&Math.abs(z-a.z)<a.d/2+.38)return true;return false}
 function move(dx,dz){const r=.38;let nx=THREE.MathUtils.clamp(camera.position.x+dx,-78,78),nz=THREE.MathUtils.clamp(camera.position.z+dz,-46.2,46.2);if(!isBlocked(nx,camera.position.z))camera.position.x=nx;if(!isBlocked(camera.position.x,nz))camera.position.z=nz;camera.position.y=1.68}
 function locate(){for(const r of zones){if(Math.abs(camera.position.x-r.x)<r.w/2-.3&&Math.abs(camera.position.z-r.z)<r.d/2-.3)return r.name}return camera.position.z>22?'エントランスロビー':'館内通路'}
-document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='m')mapToggle()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>keys={});
+document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault();if(e.key.toLowerCase()==='m')mapToggle()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>keys={});
 renderer.domElement.addEventListener('click',()=>{if(active&&matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement){yaw-=e.movementX*.0026;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0021,-1.25,1.25)}});
 let lookPoint=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.clientX>innerWidth*.34)lookPoint={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointermove',e=>{if(lookPoint&&e.pointerType==='touch'){yaw-=(e.clientX-lookPoint.x)*.005;pitch=THREE.MathUtils.clamp(pitch-(e.clientY-lookPoint.y)*.004,-1.25,1.25);lookPoint={x:e.clientX,y:e.clientY}}});renderer.domElement.addEventListener('pointerup',()=>lookPoint=null);renderer.domElement.addEventListener('pointercancel',()=>lookPoint=null);
@@ -97,6 +97,6 @@ stick.addEventListener('pointerdown',e=>{stickActive=true;stick.setPointerCaptur
 function mapToggle(){const m=document.getElementById('map');m.style.display=m.style.display==='block'?'none':'block'}
 document.getElementById('mapBtn').onclick=mapToggle;document.getElementById('closeMap').onclick=mapToggle;
 document.getElementById('enter').onclick=()=>{document.getElementById('start').style.display='none';active=true;say('館内へようこそ。自由に探索できます。');if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
-function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04);if(active){const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-stickY,side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+stickX;const v=new THREE.Vector3(side,0,-f);if(v.lengthSq()>0){v.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);move(v.x*dt*7.2,v.z*dt*7.2)}camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;roomLabel.textContent=locate()}renderer.render(scene,camera)}
+function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04);if(active){const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-stickY,side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+stickX;const v=new THREE.Vector3(side,0,-f);if(v.lengthSq()>0){v.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);const speed=keys.shift?10:7.2;move(v.x*dt*speed,v.z*dt*speed)}camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;roomLabel.textContent=locate()}renderer.render(scene,camera)}
 frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 </script></body></html>
